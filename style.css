@@ -1,0 +1,101 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  font-family: 'Dancing Script', 'Segoe UI Emoji', 'Apple Color Emoji', cursive;
+}
+
+#container {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Letter overlay */
+.letter {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  color: #0f172a;
+  z-index: 10;
+}
+
+.letter.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Paper texture */
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("paper.jpg") center / cover;
+  opacity: 0.15;
+  z-index: -1;
+}
+
+/* Typewriter text — IMPORTANT FIXES */
+#typewriter {
+  font-size: clamp(1.2rem, 4vw, 1.9rem);
+  max-width: 650px;
+  line-height: 1.7;
+  letter-spacing: 0.4px;
+  white-space: pre-wrap; /* CRITICAL */
+}
+
+/* Cursor */
+#typewriter::after {
+  content: "|";
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Handwriting animation */
+.handwriting span {
+  display: inline-block;
+  opacity: 0;
+  animation:
+    inkFade 0.35s forwards,
+    wobble 2.6s infinite ease-in-out;
+}
+
+@keyframes inkFade {
+  to { opacity: 1; }
+}
+
+@keyframes wobble {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(0.6px) rotate(-0.3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Signature */
+.signature {
+  margin-top: 32px;
+  font-size: 1.4rem;
+  opacity: 0;
+}
+
+/* Hearts */
+#hearts {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
